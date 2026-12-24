@@ -1016,3 +1016,39 @@ h1 span{
   .moon-button.moon-icon-button,.moon-icon-button img{width:72px}
 }
 @media(prefers-reduced-motion:reduce){.moon-icon-button img{transition:none}}
+
+
+/* Hard cap for the image-only moon button */
+.moon-button.moon-icon-button{
+  width:92px!important;
+  height:92px!important;
+  min-width:92px!important;
+  min-height:92px!important;
+  max-width:92px!important;
+  max-height:92px!important;
+  flex:0 0 92px!important;
+  overflow:hidden;
+}
+.moon-button.moon-icon-button img{
+  display:block!important;
+  width:92px!important;
+  height:92px!important;
+  min-width:0!important;
+  min-height:0!important;
+  max-width:92px!important;
+  max-height:92px!important;
+  object-fit:contain!important;
+  flex:none!important;
+}
+@media(max-width:520px){
+  .moon-button.moon-icon-button{
+    width:72px!important;height:72px!important;
+    min-width:72px!important;min-height:72px!important;
+    max-width:72px!important;max-height:72px!important;
+    flex-basis:72px!important;
+  }
+  .moon-button.moon-icon-button img{
+    width:72px!important;height:72px!important;
+    max-width:72px!important;max-height:72px!important;
+  }
+}
