@@ -98,4 +98,34 @@
     const tile = content.closest('details.text-tile');
     if (tile) tile.open = false;
   });
+
+  const letterOpen = document.getElementById('openLetter');
+  const letterModal = document.getElementById('letterDialog');
+  const letterClose = document.getElementById('closeLetter');
+  let letterReturnFocus = null;
+
+  const closeLetter = () => {
+    if (!letterModal || !letterModal.classList.contains('is-open')) return;
+    letterModal.classList.remove('is-open');
+    letterModal.setAttribute('aria-hidden','true');
+    document.body.style.overflow = '';
+    if (letterReturnFocus) letterReturnFocus.focus();
+  };
+
+  if (letterOpen && letterModal && letterClose) {
+    letterOpen.addEventListener('click', () => {
+      letterReturnFocus = letterOpen;
+      letterModal.classList.add('is-open');
+      letterModal.setAttribute('aria-hidden','false');
+      document.body.style.overflow = 'hidden';
+      letterClose.focus();
+    });
+    letterClose.addEventListener('click', closeLetter);
+    letterModal.addEventListener('click', event => {
+      if (event.target === letterModal || event.target.hasAttribute('data-close-letter')) closeLetter();
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') closeLetter();
+    });
+  }
 })();
