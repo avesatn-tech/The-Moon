@@ -673,3 +673,39 @@ h1 span{
   transform:none!important;
 }
 .dreams .text-tile-trigger:hover .tile-icon{transform:none!important}
+
+
+/* Let the three image tiles follow each image's own proportions */
+.dreams .dream-card.text-tile{
+  height:auto!important;
+  min-height:0!important;
+  padding:0!important;
+  align-self:start;
+  overflow:hidden;
+  border-radius:20px;
+  background:transparent;
+  box-shadow:0 0 22px rgba(85,243,255,.3),0 0 42px rgba(255,79,163,.2);
+}
+.dreams .text-tile-trigger{
+  position:relative;
+  inset:auto;
+  display:block;
+  width:100%;
+  height:auto;
+  overflow:hidden;
+  border-radius:inherit;
+}
+.dreams .tile-icon{
+  display:block;
+  width:100%;
+  height:auto!important;
+  max-width:100%;
+  object-fit:contain;
+  object-position:center;
+  padding:0!important;
+  border-radius:inherit;
+  transform:none!important;
+  filter:drop-shadow(0 0 12px rgba(85,243,255,.38)) drop-shadow(0 0 20px rgba(255,79,163,.26));
+}
+.dreams .text-tile-trigger:hover .tile-icon{transform:none!important}
+.dreams .text-tile-copy{border-radius:inherit}
