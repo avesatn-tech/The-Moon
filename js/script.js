@@ -111,7 +111,7 @@
     const copy = tile && tile.querySelector('.text-tile-copy');
     if (!copy || !tileModal || !tileDialogTitle || !tileDialogBody || !tileDialogClose) return;
     tileReturnFocus = trigger;
-    tileDialogTitle.textContent = (trigger.getAttribute('aria-label') || 'Текст').replace(/^Открыть блок:\\s*/,'');
+    tileDialogTitle.textContent = (trigger.getAttribute('aria-label') || 'Текст').replace(/^Открыть блок:\s*/,'');
     tileDialogBody.innerHTML = copy.innerHTML;
     tileDialogBody.querySelectorAll('.reveal').forEach(item => item.classList.remove('reveal','is-visible'));
     tileModal.classList.add('is-open');
