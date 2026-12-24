@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@400;500;600;700&display=swap');
 :root{
     --bg:#080812; --panel:rgba(19,19,39,.78); --text:#f7f2ff;
     --muted:#b9b2cf; --pink:#ff6eb7; --cyan:#73e7f4; --violet:#a98aff;
@@ -274,3 +275,66 @@ footer{color:#a6aec9}
   .hero:after{top:3%;right:8px;font-size:.5rem}
 }
 @media(prefers-reduced-motion:reduce){.dot{animation:none}}
+
+
+/* Softer neon finish */
+body{font-family:"Rajdhani",ui-sans-serif,system-ui,sans-serif;letter-spacing:.015em}
+h1,h2,h3,.topline,.eyebrow,.section-kicker,.tag,.landing-label,.moon-button,footer{
+  font-family:"Orbitron","Rajdhani",ui-sans-serif,sans-serif;
+}
+h1{font-weight:700;letter-spacing:-.045em}
+h1 span{font-weight:800}
+h2{font-weight:600;letter-spacing:-.025em}
+h3{font-weight:600}
+.topline{
+  border:0;
+  border-left:0;
+  background:linear-gradient(90deg,rgba(8,13,28,.58),rgba(17,13,36,.4));
+  box-shadow:0 10px 38px rgba(31,207,255,.06),inset 0 -1px rgba(85,243,255,.12);
+}
+.topline:after{
+  left:4%;right:4%;
+  background:linear-gradient(90deg,transparent,var(--cyan),rgba(255,79,163,.75),transparent);
+  box-shadow:0 0 18px rgba(85,243,255,.7);
+}
+.moon{border:0}
+.orbit{
+  border:0;
+  background:linear-gradient(90deg,transparent 4%,rgba(85,243,255,.9) 28%,rgba(255,79,163,.9) 72%,transparent 96%) top/100% 2px no-repeat,
+             linear-gradient(90deg,transparent 4%,rgba(85,243,255,.6) 28%,rgba(255,79,163,.6) 72%,transparent 96%) bottom/100% 2px no-repeat;
+  box-shadow:0 0 12px rgba(85,243,255,.52);
+}
+.dream-card,.card,.letter{
+  border:0;
+  box-shadow:0 12px 45px rgba(0,0,0,.28),0 0 24px rgba(85,243,255,.08),inset 0 0 28px rgba(85,243,255,.035);
+}
+.dream-card:before,.card:before,.letter:before{
+  content:"";
+  position:absolute;
+  z-index:1;
+  top:0;left:12%;right:12%;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(85,243,255,.95),rgba(255,79,163,.85),transparent);
+  box-shadow:0 0 15px rgba(85,243,255,.55);
+  opacity:.72;
+}
+.dream-card:hover,.card:hover{
+  box-shadow:0 16px 52px rgba(0,0,0,.3),0 0 36px rgba(85,243,255,.18),0 0 22px rgba(255,79,163,.1);
+}
+.letter:before{left:7%;right:7%;opacity:1}
+.moon-button,.flight-close{
+  border:0;
+  box-shadow:0 0 24px rgba(85,243,255,.24),0 0 34px rgba(255,79,163,.16),inset 0 0 20px rgba(85,243,255,.08);
+}
+.moon-button:hover,.flight-close:hover{box-shadow:0 0 34px rgba(85,243,255,.42),0 0 42px rgba(255,79,163,.25)}
+h1,h2,.dream-card h3,.card h3{
+  text-shadow:0 0 8px rgba(85,243,255,.25),0 0 22px rgba(255,79,163,.24);
+}
+h1 span{
+  text-shadow:0 0 9px rgba(255,79,163,.92),0 0 28px rgba(255,79,163,.65),0 0 48px rgba(255,79,163,.32);
+}
+@keyframes neonBreathe{
+  0%,100%{filter:drop-shadow(0 0 5px rgba(85,243,255,.28))}
+  50%{filter:drop-shadow(0 0 13px rgba(255,79,163,.38))}
+}
+.hero .moon{animation:moonFloat 7s ease-in-out infinite,neonBreathe 4s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.hero .moon{animation:none}}
