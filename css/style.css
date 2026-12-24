@@ -338,3 +338,18 @@ h1 span{
 }
 .hero .moon{animation:moonFloat 7s ease-in-out infinite,neonBreathe 4s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){.hero .moon{animation:none}}
+
+
+/* Uploaded moon icon replaces the CSS-drawn planet */
+.moon-icon{
+  display:block;
+  width:min(58vw,330px);
+  aspect-ratio:1;
+  object-fit:contain;
+  margin:0 auto 34px;
+  filter:drop-shadow(0 0 12px rgba(85,243,255,.68))
+         drop-shadow(0 0 30px rgba(255,79,163,.52))
+         drop-shadow(0 0 58px rgba(124,91,255,.32));
+  animation:moonFloat 7s ease-in-out infinite,neonBreathe 4s ease-in-out infinite;
+}
+@media(prefers-reduced-motion:reduce){.moon-icon{animation:none}}
