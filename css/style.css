@@ -1052,3 +1052,9 @@ h1 span{
     max-width:72px!important;max-height:72px!important;
   }
 }
+
+
+/* Use the Lunar Link Online typeface across the whole site */
+html,body,body *{
+  font-family:"Rajdhani",ui-sans-serif,system-ui,sans-serif!important;
+}
