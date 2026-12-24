@@ -816,3 +816,23 @@ h1 span{
   .terminal-icon{transition:none}
   .letter-modal,.letter-dialog{transition:none;animation:none}
 }
+
+
+/* Keep the complete letter readable inside the centered window */
+.letter-dialog{
+  display:flex;
+  flex-direction:column;
+  height:min(86vh,900px);
+  max-height:90vh;
+  overflow:hidden;
+}
+.letter-modal-content{
+  flex:1 1 auto;
+  min-height:0;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  padding:20px 10px 10px 0;
+  scrollbar-width:thin;
+  scrollbar-color:rgba(85,243,255,.72) rgba(255,255,255,.06);
+}
+@media(max-width:520px){.letter-dialog{height:90vh;max-height:90vh}}
