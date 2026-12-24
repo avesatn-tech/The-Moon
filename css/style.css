@@ -973,3 +973,46 @@ h1 span{
   .tile-dialog-content{max-height:calc(90vh - 78px)}
 }
 @media(prefers-reduced-motion:reduce){.tile-modal,.tile-dialog{transition:none;animation:none}}
+
+
+/* Small centered image button for the moon flight */
+.moon-button.moon-icon-button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:92px;
+  min-width:0;
+  min-height:0;
+  margin:28px 0 0;
+  padding:0;
+  border:0;
+  border-radius:16px;
+  background:transparent;
+  box-shadow:none;
+}
+.moon-icon-button img{
+  display:block;
+  width:92px;
+  height:auto;
+  max-width:100%;
+  object-fit:contain;
+  filter:drop-shadow(0 0 12px rgba(85,243,255,.42)) drop-shadow(0 0 24px rgba(255,79,163,.26));
+  transition:transform .25s ease,filter .25s ease;
+}
+.moon-button.moon-icon-button:hover{
+  transform:translateY(-3px);
+  border:0;
+  box-shadow:none;
+}
+.moon-button.moon-icon-button:hover img{
+  transform:scale(1.06);
+  filter:drop-shadow(0 0 18px rgba(85,243,255,.65)) drop-shadow(0 0 32px rgba(255,79,163,.4));
+}
+.moon-button.moon-icon-button:focus-visible{
+  outline:2px solid rgba(85,243,255,.75);
+  outline-offset:7px;
+}
+@media(max-width:520px){
+  .moon-button.moon-icon-button,.moon-icon-button img{width:72px}
+}
+@media(prefers-reduced-motion:reduce){.moon-icon-button img{transition:none}}
