@@ -16,7 +16,11 @@
     flightCount.style.display = 'block';
     if (reduceMotion) {
       flightCount.style.display = 'none';
-      flightOverlay.classList.add('landed');
+      flightOverlay.classList.add('launching');
+      flightTimers.push(setTimeout(() => {
+        flightOverlay.classList.remove('launching');
+        flightOverlay.classList.add('landed');
+      }, 1350));
       return;
     }
     flightTimers.push(setTimeout(() => { flightCount.textContent = '2'; }, 750));
