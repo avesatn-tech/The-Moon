@@ -353,3 +353,19 @@ h1 span{
   animation:moonFloat 7s ease-in-out infinite,neonBreathe 4s ease-in-out infinite;
 }
 @media(prefers-reduced-motion:reduce){.moon-icon{animation:none}}
+
+
+/* Keep the uploaded icon at a controlled hero size */
+.hero .moon-icon{
+  width:clamp(180px,42vw,320px)!important;
+  height:clamp(180px,42vw,320px)!important;
+  max-width:100%!important;
+  max-height:320px!important;
+  object-fit:contain!important;
+  flex:none;
+  margin:0 auto 34px!important;
+  position:relative;
+}
+@media(max-width:420px){
+  .hero .moon-icon{width:180px!important;height:180px!important}
+}
