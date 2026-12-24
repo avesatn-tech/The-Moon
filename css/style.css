@@ -836,3 +836,55 @@ h1 span{
   scrollbar-color:rgba(85,243,255,.72) rgba(255,255,255,.06);
 }
 @media(max-width:520px){.letter-dialog{height:90vh;max-height:90vh}}
+
+
+/* Six memory images in a balanced three-column grid */
+.memory{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  align-items:start;
+  gap:20px;
+}
+.memory .intro-tile{width:100%;max-width:none;margin:0}
+.memory .text-tile{
+  width:100%;
+  height:auto!important;
+  min-height:0!important;
+  align-self:start;
+  padding:0!important;
+  overflow:hidden;
+  border-radius:18px;
+  background:rgba(12,15,34,.86);
+  box-shadow:0 0 20px rgba(85,243,255,.2),0 0 34px rgba(255,79,163,.14);
+}
+.memory .text-tile-trigger{
+  position:relative;
+  inset:auto;
+  display:block;
+  width:100%;
+  height:auto;
+  overflow:hidden;
+  border-radius:inherit;
+}
+.memory .tile-icon{
+  display:block;
+  width:100%;
+  height:auto!important;
+  max-width:100%;
+  object-fit:contain;
+  object-position:center;
+  border-radius:inherit;
+  padding:0!important;
+  filter:drop-shadow(0 0 12px rgba(85,243,255,.28)) drop-shadow(0 0 18px rgba(255,79,163,.2));
+  transition:filter .25s ease;
+}
+.memory .text-tile-trigger:hover .tile-icon{
+  filter:drop-shadow(0 0 17px rgba(85,243,255,.5)) drop-shadow(0 0 25px rgba(255,79,163,.36));
+}
+@media(max-width:760px){
+  .memory{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:520px){
+  .memory{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){.memory .tile-icon{transition:none}}
