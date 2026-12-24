@@ -1073,3 +1073,100 @@ html,body,body *{
   background:transparent!important;
   filter:none!important;
 }
+
+
+/* Romantic rocket journey */
+.flight-overlay{
+  background:
+    radial-gradient(ellipse at 50% 72%,rgba(255,79,163,.16),transparent 30%),
+    radial-gradient(ellipse at 50% 42%,rgba(85,243,255,.12),transparent 36%),
+    radial-gradient(ellipse at 50% 100%,rgba(111,69,190,.22),transparent 55%),
+    linear-gradient(180deg,#080815,#0b0a1c 55%,#10091d);
+}
+.flight-stars{
+  inset:-55%;
+  background:
+    radial-gradient(circle at 18% 20%,rgba(214,246,255,.9) 0 1px,transparent 2px),
+    radial-gradient(circle at 72% 32%,rgba(255,130,195,.9) 0 1px,transparent 2px),
+    radial-gradient(circle at 37% 80%,rgba(133,239,255,.9) 0 1px,transparent 2px),
+    radial-gradient(circle at 81% 73%,rgba(214,246,255,.85) 0 1px,transparent 2px),
+    repeating-linear-gradient(104deg,transparent 0 7%,rgba(155,224,255,.08) 7.1% 7.25%,transparent 7.4% 13%);
+  background-size:290px 250px,360px 300px,240px 320px,400px 350px,100% 100%;
+}
+.flight-overlay.launching .flight-stars{animation:starRush 2.2s cubic-bezier(.2,.7,.1,1) forwards}
+.flight-ship{
+  position:absolute;
+  z-index:3;
+  left:50%;
+  top:56%;
+  width:clamp(56px,9vw,104px);
+  height:clamp(56px,9vw,104px);
+  opacity:0;
+  transform:translate(-50%,14vh) rotate(-38deg) scale(.45);
+  filter:drop-shadow(0 0 14px rgba(85,243,255,.62)) drop-shadow(0 0 28px rgba(255,79,163,.4));
+}
+.flight-ship img{display:block;width:100%;height:100%;object-fit:contain}
+.flight-overlay.launching .flight-ship{animation:rocketArc 2.15s cubic-bezier(.18,.72,.2,1) forwards}
+.flight-wake{
+  position:absolute;
+  z-index:-1;
+  top:50%;
+  right:72%;
+  width:0;
+  height:3px;
+  transform:translateY(-50%);
+  border-radius:999px;
+  background:linear-gradient(90deg,transparent,rgba(255,79,163,.72),rgba(85,243,255,.96));
+  box-shadow:0 0 12px rgba(85,243,255,.8),0 0 28px rgba(255,79,163,.48);
+}
+.flight-overlay.launching .flight-wake{animation:wakeGrow 1.8s ease-out .14s forwards}
+.flight-hearts{position:absolute;inset:0;z-index:2;opacity:0;pointer-events:none}
+.flight-overlay.launching .flight-hearts{opacity:1}
+.flight-hearts span{
+  position:absolute;
+  color:#ffb4d8;
+  font-size:clamp(1.1rem,3vw,2rem);
+  text-shadow:0 0 12px rgba(255,79,163,.9),0 0 28px rgba(255,79,163,.52);
+}
+.flight-hearts span:nth-child(1){left:42%;top:66%}
+.flight-hearts span:nth-child(2){left:57%;top:59%;color:#b5faff}
+.flight-hearts span:nth-child(3){left:48%;top:76%;color:#fff1fb}
+.flight-overlay.launching .flight-hearts span{animation:heartLift 2.2s ease-out forwards}
+.flight-overlay.launching .flight-hearts span:nth-child(2){animation-delay:.18s}
+.flight-overlay.launching .flight-hearts span:nth-child(3){animation-delay:.36s}
+@keyframes rocketArc{
+  0%{opacity:0;transform:translate(-50%,14vh) rotate(-38deg) scale(.45)}
+  12%{opacity:1}
+  78%{opacity:1}
+  100%{opacity:0;transform:translate(34vw,-52vh) rotate(-38deg) scale(.92)}
+}
+@keyframes wakeGrow{0%{width:0;opacity:0}20%{opacity:1}100%{width:clamp(130px,24vw,280px);opacity:0}}
+@keyframes heartLift{
+  0%{opacity:0;transform:translate(0,12px) scale(.55)}
+  15%{opacity:1}
+  100%{opacity:0;transform:translate(7vw,-34vh) scale(1.25) rotate(16deg)}
+}
+.moon-landing img{
+  animation:landingFloat 7s ease-in-out infinite;
+  box-shadow:0 0 48px rgba(85,243,255,.24),0 0 100px rgba(255,79,163,.2);
+}
+.landing-label{
+  color:#d7e9ff;
+  text-shadow:0 0 12px rgba(85,243,255,.42),0 0 24px rgba(255,79,163,.24);
+}
+.landing-note{
+  margin-top:12px;
+  color:#ffb8db;
+  font-size:clamp(.9rem,2.4vw,1.1rem);
+  letter-spacing:.08em;
+  text-shadow:0 0 16px rgba(255,79,163,.58);
+}
+.flight-close{
+  border:0;
+  background:rgba(85,243,255,.08);
+  box-shadow:0 0 18px rgba(85,243,255,.18);
+}
+@keyframes landingFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@media(prefers-reduced-motion:reduce){
+  .flight-ship,.flight-wake,.flight-hearts span,.moon-landing img{animation:none!important}
+}
