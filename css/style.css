@@ -642,3 +642,18 @@ h1 span{
 @media(prefers-reduced-motion:reduce){.text-tile-copy{animation:none}}
 
 .text-tile-copy .reveal{opacity:1;transform:none;transition:none}
+
+.dreams .dream-card:first-child .text-tile-copy .dream-number{
+  display:block!important;
+  min-height:1.4em;
+  margin:0 0 8px!important;
+  color:#ff4fa3!important;
+  font-family:"Orbitron","Rajdhani",sans-serif;
+  font-size:1.1rem!important;
+  font-weight:700;
+  letter-spacing:.12em;
+  line-height:1.4;
+  opacity:1!important;
+  visibility:visible!important;
+  text-shadow:0 0 12px rgba(255,79,163,.8),0 0 24px rgba(255,79,163,.45)!important;
+}
