@@ -164,4 +164,24 @@
       if (event.key === 'Escape') closeLetter();
     });
   }
+
+  const siteMusic = document.getElementById('siteMusic');
+  if (siteMusic) {
+    const startMusic = () => {
+      const playAttempt = siteMusic.play();
+      if (playAttempt && typeof playAttempt.then === 'function') {
+        playAttempt.then(() => {
+          document.removeEventListener('pointerdown', startMusic);
+          document.removeEventListener('keydown', startMusic);
+        }).catch(() => {});
+      }
+    };
+    const autoPlayAttempt = siteMusic.play();
+    if (autoPlayAttempt && typeof autoPlayAttempt.catch === 'function') {
+      autoPlayAttempt.catch(() => {
+        document.addEventListener('pointerdown', startMusic, { once:true });
+        document.addEventListener('keydown', startMusic, { once:true });
+      });
+    }
+  }
 })();
