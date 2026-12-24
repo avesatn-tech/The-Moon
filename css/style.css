@@ -663,3 +663,13 @@ h1 span{
   .dreams .tile-icon{transition:none}
   .dreams .text-tile-trigger:hover .tile-icon{transform:none}
 }
+
+
+/* Preserve the full uploaded image within each dream tile */
+.dreams .tile-icon{
+  object-fit:contain;
+  object-position:center;
+  padding:8px;
+  transform:none!important;
+}
+.dreams .text-tile-trigger:hover .tile-icon{transform:none!important}
