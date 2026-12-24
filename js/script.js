@@ -91,12 +91,48 @@
     revealItems.forEach(item => observer.observe(item));
   }
 
-  // Tapping the revealed text closes its tile again.
+  // Open tile copy in a centered dialog so the grid tiles stay image-sized.
+  const tileModal = document.getElementById('tileModal');
+  const tileDialogTitle = document.getElementById('tileDialogTitle');
+  const tileDialogBody = document.getElementById('tileDialogBody');
+  const tileDialogClose = document.getElementById('closeTileDialog');
+  let tileReturnFocus = null;
+
+  const closeTileDialog = () => {
+    if (!tileModal || !tileModal.classList.contains('is-open')) return;
+    tileModal.classList.remove('is-open');
+    tileModal.setAttribute('aria-hidden','true');
+    document.body.style.overflow = '';
+    if (tileReturnFocus) tileReturnFocus.focus();
+  };
+
+  const openTileDialog = trigger => {
+    const tile = trigger.closest('details.text-tile');
+    const copy = tile && tile.querySelector('.text-tile-copy');
+    if (!copy || !tileModal || !tileDialogTitle || !tileDialogBody || !tileDialogClose) return;
+    tileReturnFocus = trigger;
+    tileDialogTitle.textContent = (trigger.getAttribute('aria-label') || 'Текст').replace(/^Открыть блок:\\s*/,'');
+    tileDialogBody.innerHTML = copy.innerHTML;
+    tileDialogBody.querySelectorAll('.reveal').forEach(item => item.classList.remove('reveal','is-visible'));
+    tileModal.classList.add('is-open');
+    tileModal.setAttribute('aria-hidden','false');
+    document.body.style.overflow = 'hidden';
+    tileDialogClose.focus();
+  };
+
   document.addEventListener('click', event => {
-    const content = event.target.closest('.text-tile-copy');
-    if (!content) return;
-    const tile = content.closest('details.text-tile');
-    if (tile) tile.open = false;
+    const trigger = event.target.closest('.text-tile-trigger');
+    if (trigger && trigger.closest('details.text-tile')) {
+      event.preventDefault();
+      openTileDialog(trigger);
+      return;
+    }
+    if (tileModal && (event.target === tileModal || event.target.hasAttribute('data-close-tile'))) closeTileDialog();
+  });
+
+  if (tileDialogClose) tileDialogClose.addEventListener('click', closeTileDialog);
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') closeTileDialog();
   });
 
   const letterOpen = document.getElementById('openLetter');
