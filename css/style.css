@@ -1058,3 +1058,18 @@ h1 span{
 html,body,body *{
   font-family:"Rajdhani",ui-sans-serif,system-ui,sans-serif!important;
 }
+
+
+/* Keep the moon button visually transparent around its PNG */
+.moon-button.moon-icon-button,
+.moon-button.moon-icon-button:hover,
+.moon-button.moon-icon-button:active{
+  background:transparent!important;
+  background-color:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+.moon-button.moon-icon-button img{
+  background:transparent!important;
+  filter:none!important;
+}
