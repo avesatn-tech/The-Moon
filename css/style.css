@@ -640,3 +640,5 @@ h1 span{
   .text-tile-copy{padding:18px}
 }
 @media(prefers-reduced-motion:reduce){.text-tile-copy{animation:none}}
+
+.text-tile-copy .reveal{opacity:1;transform:none;transition:none}
