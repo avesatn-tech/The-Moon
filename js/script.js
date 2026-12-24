@@ -90,4 +90,12 @@
     },{threshold:.12,rootMargin:'0px 0px -35px 0px'});
     revealItems.forEach(item => observer.observe(item));
   }
+
+  // Tapping the revealed text closes its tile again.
+  document.addEventListener('click', event => {
+    const content = event.target.closest('.text-tile-copy');
+    if (!content) return;
+    const tile = content.closest('details.text-tile');
+    if (tile) tile.open = false;
+  });
 })();
