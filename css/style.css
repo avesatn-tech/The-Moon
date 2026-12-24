@@ -119,3 +119,158 @@
   }
   @media(max-width:700px){.card:hover,.dream-card:hover{transform:none}}
   @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+
+/* Cyberpunk anime visual layer */
+:root{
+  --bg:#070812;
+  --panel:rgba(13,16,36,.88);
+  --text:#f6f5ff;
+  --muted:#b8c3df;
+  --pink:#ff4fa3;
+  --cyan:#55f3ff;
+  --violet:#a784ff;
+  --line:rgba(85,243,255,.25);
+}
+body{
+  background:
+    radial-gradient(ellipse at 50% 10%,rgba(112,48,156,.28),transparent 34%),
+    radial-gradient(ellipse at 95% 48%,rgba(255,45,132,.12),transparent 26%),
+    radial-gradient(ellipse at 4% 68%,rgba(0,220,255,.12),transparent 25%),
+    linear-gradient(180deg,#070812 0%,#0d1022 48%,#080914 100%);
+}
+body:after{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:2;
+  pointer-events:none;
+  opacity:.11;
+  background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(174,219,255,.16) 4px,transparent 5px);
+}
+.topline{
+  position:relative;
+  padding:17px 20px;
+  margin-top:12px;
+  border:1px solid rgba(85,243,255,.2);
+  border-left:3px solid var(--cyan);
+  background:linear-gradient(90deg,rgba(8,13,28,.88),rgba(17,13,36,.72));
+  box-shadow:0 0 28px rgba(31,207,255,.08),inset 0 0 22px rgba(85,243,255,.035);
+  backdrop-filter:blur(12px);
+}
+.topline:after{
+  content:"";
+  position:absolute;
+  left:0;right:0;bottom:-1px;height:1px;
+  background:linear-gradient(90deg,var(--cyan),transparent 40%,var(--pink));
+  box-shadow:0 0 12px rgba(85,243,255,.55);
+}
+.topline>div{
+  color:#d6e4ff;
+  text-shadow:0 0 12px rgba(85,243,255,.36);
+}
+.topline>div:last-child{color:#ff9acb;text-shadow:0 0 12px rgba(255,79,163,.45)}
+.dot{width:8px;height:8px;animation:signalBlink 1.8s steps(2,end) infinite}
+.hero{isolation:isolate}
+.hero:before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:5% -8% 3%;
+  pointer-events:none;
+  background:
+    linear-gradient(90deg,transparent 0 8%,rgba(85,243,255,.07) 8.1%,transparent 8.3% 91%,rgba(255,79,163,.08) 91.1%,transparent 91.3%),
+    repeating-linear-gradient(0deg,transparent 0 47px,rgba(85,243,255,.035) 48px,transparent 49px),
+    radial-gradient(ellipse at center,rgba(48,39,91,.42),transparent 68%);
+  clip-path:polygon(7% 0,93% 0,100% 8%,100% 91%,93% 100%,7% 100%,0 91%,0 8%);
+}
+.hero:after{
+  content:"LUNAR LINK  //  ONLINE";
+  position:absolute;
+  right:0;top:12%;
+  color:rgba(85,243,255,.55);
+  font-size:.58rem;
+  letter-spacing:.2em;
+  text-shadow:0 0 12px rgba(85,243,255,.5);
+}
+.hero>div:first-child{position:relative;z-index:1}
+.moon{
+  border:1px solid rgba(224,239,255,.5);
+  background:
+    radial-gradient(ellipse at 34% 25%,rgba(255,255,255,.92) 0 2%,transparent 2.5%),
+    radial-gradient(ellipse at 60% 46%,rgba(255,63,168,.22),transparent 35%),
+    radial-gradient(circle at 34% 28%,#fff2fb 0%,#d9c4ef 17%,#8a8ab1 43%,#3a3d69 69%,#13152f 100%);
+  box-shadow:
+    0 0 26px rgba(255,79,163,.35),
+    0 0 75px rgba(85,243,255,.3),
+    0 0 155px rgba(138,91,255,.18),
+    inset -30px -25px 55px rgba(0,0,0,.62),
+    inset 12px 10px 28px rgba(255,255,255,.12);
+}
+.moon:before,.moon:after{background:rgba(25,29,58,.2)}
+.orbit{
+  border:2px solid rgba(85,243,255,.68);
+  box-shadow:0 0 12px rgba(85,243,255,.48),inset 0 0 10px rgba(255,79,163,.18);
+}
+.eyebrow{
+  color:#9cfaff;
+  text-shadow:0 0 12px rgba(85,243,255,.55);
+  letter-spacing:.27em;
+}
+h1{
+  color:#fff;
+  text-shadow:0 0 18px rgba(85,243,255,.15),2px 2px 0 rgba(255,79,163,.28),0 0 36px rgba(255,79,163,.28);
+}
+h1 span{
+  display:inline-block;
+  color:#ff73b5;
+  text-shadow:0 0 8px rgba(255,79,163,.8),0 0 32px rgba(255,79,163,.45);
+}
+.subtitle{color:#d0d7eb}
+.section-kicker,.tag{
+  color:#72f5ff;
+  text-shadow:0 0 12px rgba(85,243,255,.35);
+}
+h2{
+  color:#fff;
+  text-shadow:0 0 18px rgba(168,132,255,.24);
+}
+.dream-card,.card,.letter{
+  border-color:rgba(85,243,255,.2);
+  background:
+    linear-gradient(135deg,rgba(18,20,44,.94),rgba(12,14,30,.9));
+  box-shadow:0 14px 46px rgba(0,0,0,.27),inset 0 1px rgba(255,255,255,.035);
+}
+.dream-card:hover,.card:hover{
+  border-color:rgba(85,243,255,.56);
+  box-shadow:0 18px 52px rgba(0,0,0,.32),0 0 28px rgba(85,243,255,.12);
+}
+.dream-card h3,.card h3{color:#fff;text-shadow:0 0 14px rgba(255,79,163,.18)}
+.dream-card p,.card p,.letter p{color:#d4d9eb}
+.letter{
+  position:relative;
+  overflow:hidden;
+}
+.letter:before{
+  content:"";
+  position:absolute;
+  top:0;left:7%;right:7%;height:1px;
+  background:linear-gradient(90deg,transparent,var(--pink),var(--cyan),transparent);
+  box-shadow:0 0 15px rgba(85,243,255,.5);
+}
+.moon-button{
+  border-color:rgba(85,243,255,.7);
+  background:linear-gradient(110deg,rgba(255,79,163,.22),rgba(26,203,234,.16));
+  box-shadow:0 0 26px rgba(85,243,255,.16),0 0 34px rgba(255,79,163,.08),inset 0 0 18px rgba(255,110,183,.08);
+}
+.moon-button:hover{
+  border-color:var(--pink);
+  box-shadow:0 0 35px rgba(85,243,255,.24),0 0 32px rgba(255,79,163,.24);
+}
+footer{color:#a6aec9}
+@keyframes signalBlink{0%,42%{opacity:1}43%,100%{opacity:.38}}
+@media(max-width:700px){
+  .topline{padding:14px 12px;margin-top:8px}
+  .hero:after{top:3%;right:8px;font-size:.5rem}
+}
+@media(prefers-reduced-motion:reduce){.dot{animation:none}}
