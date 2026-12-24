@@ -28,7 +28,7 @@
     flightTimers.push(setTimeout(() => {
       flightOverlay.classList.remove('launching');
       flightOverlay.classList.add('landed');
-    }, 3900));
+    }, 4550));
   };
   const closeFlight = () => {
     clearFlightTimers();
