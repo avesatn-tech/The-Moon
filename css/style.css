@@ -431,3 +431,67 @@ h1 span{
   .story-art{height:190px}
 }
 @media(prefers-reduced-motion:reduce){.story-art{transition:none}}
+
+
+/* Fixed image-only tile; opened text stays inside the tile */
+.story-card{
+  position:relative;
+  display:block;
+  width:100%;
+  height:220px;
+  min-height:220px;
+  padding:0;
+  overflow:hidden;
+  align-self:start;
+  cursor:pointer;
+}
+.story-card:hover{transform:none}
+.story-trigger{
+  position:absolute;
+  inset:0;
+  z-index:1;
+  display:block;
+  width:100%;
+  height:100%;
+  padding:0;
+  margin:0;
+  overflow:hidden;
+  border-radius:inherit;
+  cursor:pointer;
+}
+.story-art{
+  display:block;
+  width:100%;
+  height:100%;
+  max-width:none;
+  max-height:none;
+  aspect-ratio:auto;
+  object-fit:cover;
+  object-position:center;
+  margin:0;
+  border-radius:inherit;
+  transform:none;
+}
+.story-trigger:hover .story-art{transform:scale(1.035)}
+.story-copy{
+  position:absolute;
+  z-index:2;
+  inset:0;
+  display:flex;
+  align-items:center;
+  overflow-y:auto;
+  margin:0;
+  padding:22px;
+  background:rgba(7,8,20,.96);
+  text-align:left;
+  animation:storyReveal .2s ease-out;
+}
+.story-copy p{margin:0;font-size:.98rem;line-height:1.7}
+@keyframes storyReveal{from{opacity:0}to{opacity:1}}
+@media(max-width:700px){
+  .story-card{height:220px;min-height:220px}
+}
+@media(prefers-reduced-motion:reduce){
+  .story-copy{animation:none}
+  .story-trigger:hover .story-art{transform:none}
+}
